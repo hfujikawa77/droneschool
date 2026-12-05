@@ -1,3 +1,4 @@
+import sys
 from pymavlink import mavutil
 
 # 機体への接続
@@ -12,9 +13,11 @@ master: mavutil.mavfile = mavutil.mavlink_connection(
 master.wait_heartbeat()
 
 
-# メッセージ受信
-recieved_msg = master.recv_match(type='HEARTBEAT', blocking=True)
-print(recieved_msg)
+# メッセージ受信（5 秒待っても届かなければ、終了する）
+msg = master.recv_match(type='HEARTBEAT', blocking=True, timeout=5)
+if msg is None:
+    sys.exit("HEARTBEAT が届きません")
+print(msg)
 
 # メッセージ直接送信
 master.mav.heartbeat_send(

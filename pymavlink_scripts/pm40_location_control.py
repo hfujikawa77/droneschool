@@ -39,9 +39,11 @@ ignore_alt = master.mav_type in (
 
 # 位置情報をログに出し続ける
 # 届いた位置はすべて読み、表示だけ 1 秒おきにする（読み残すと、古い位置を見ることになる）
+# 120 秒で着かなければ、あきらめて終了する
 shown = 0
-while True:
-    msg = master.recv_match(type='GLOBAL_POSITION_INT', blocking=True)
+end = time.time() + 120
+while time.time() < end:
+    msg = master.recv_match(type='GLOBAL_POSITION_INT', blocking=True, timeout=5)
     if msg:
         current_lat = msg.lat / 1e7
         current_lon = msg.lon / 1e7
@@ -56,5 +58,8 @@ while True:
             print("Approaching target position, stopping logging.")
             break
             # stop_event.set()
+else:
+    print("120 秒以内に、目標に着きませんでした")
+    sys.exit(1)
 
 print("Position logging stopped. Reached target position.")
