@@ -99,10 +99,12 @@ MAVLink を継続受信し、以下を状態オブジェクトとして保持・
 - 接続失敗時は自動再試行せず、接続ボタンでやり直せるようにする。接続処理中の `connect` は無視する（ボタン連打で多重接続しない）
 - 接続成功後、`MAV_CMD_SET_MESSAGE_INTERVAL` で `GLOBAL_POSITION_INT`（message_id=33）を 100000 µs（10Hz）程度に設定する（`REQUEST_DATA_STREAM` は旧式なので使わない）
 - **UDP（`udpout:`）で接続する場合は、GCS の HEARTBEAT を接続中ずっと 1 秒周期で送り続ける**（`mav.heartbeat_send(MAV_TYPE_GCS, MAV_AUTOPILOT_INVALID, 0, 0, 0)` をバックグラウンドで）。UDP には接続確立がなく、MAVLink のルータ（BlueOS の MAVLink Server など）は直近に送信してきたクライアントにしか配信しないため、接続時の 1 回だけだと 10 秒程度でテレメトリが止まる。TCP（既定の `tcp:127.0.0.1:5762`）では不要だが、送っても無害
-- **スレッド安全性**: 受信（executor）・HEARTBEAT 送信（バックグラウンド）・コマンド送信（async 側から）は同じ `vehicle` を触るが、pymavlink は thread-safe ではない。`vehicle` への送受信は `threading.Lock` で直列化する（`recv_match` の timeout が短いのでロックは短時間で解放される）。async 側からの送信も同じロックを取る
+- **スレッド安全性**: 受信（executor）・HEARTBEAT 送信（バックグラウンド）・コマンド送信（async 側から）は同じ `vehicle` を触るが、pymavlink は thread-safe ではない。`vehicle` への送受信は `threading.Lock` で直列化する（`recv_match` の timeout が短いのでロックは短時間で解放される）。async 側からの送信も同じロックを取る。**`threading.Lock` は公平ではない**ため、受信ループがロック解放直後に取り直すと送信側が数秒飢餓し、コマンドが遅延して HEARTBEAT の5秒タイムアウトで `connected=false` になる（アーム/ディスアームが効かない症状）。受信ループは `recv_match` をロック内で呼んだあと、ロック外で `time.sleep(0.005)` 程度の隙間を必ず空けること
 - **スレッド→WebSocket のブリッジ**: 受信スレッドは状態を直接送らず、`loop.call_soon_threadsafe` で `asyncio.Queue` に積む（または `run_coroutine_threadsafe`）。送信側タスクが取り出して接続中の全クライアントへ配信する。頻度は、状態が変化したときのみ、かつ位置更新は最大 10Hz に間引く
 - MAVLink 接続・受信ループ・HEARTBEAT 送信は**アプリ全体で 1 つ**とし、WebSocket 単位では作らない（複数クライアント・ページリロードで二重接続にならないように）。WebSocket 切断時に止めるのはそのクライアント向けの送信処理だけで、MAVLink 受信は止めない
 - `recv_match(blocking=True, timeout=0.1)` で受信し、**executor 経由でイベントループをブロックしない**（接続待ちも同様）
+- **機体の拒否理由を UI に出す**: 採用した発生源の `STATUSTEXT` は `status` で「機体: <text>」として通知し、`result` が `MAV_RESULT_ACCEPTED` 以外の `COMMAND_ACK` は「コマンド <番号> が拒否されました (result=N)」として通知する（これがないと、アームが拒否されても「送信しました」としか出ず原因が分からない）
+- 接続確立に使った HEARTBEAT（`wait` ループで消費したもの）は受信ループに流れないため、受信ループの開始時にその HEARTBEAT からアーム/モードを初期状態へ反映し、`connected=true` と `SET_MESSAGE_INTERVAL` 送信もそこで行う（次の HEARTBEAT まで約1秒 `connected` が `false` のままになるのを防ぐ）
 - `GLOBAL_POSITION_INT` → 緯度・経度・高度・ヘディング、`HEARTBEAT` → アーム状態・モードを更新。モード名は `vehicle.mode_mapping()` で逆引き
 - **単位変換を必ず行う（変換漏れは典型バグ）**: 緯度経度 `msg.lat/1e7`・`msg.lon/1e7`（送信時 `int(×1e7)`）、高度 `msg.relative_alt/1000`（mm→m。送信時 `int(×1000)`。`msg.alt` は AMSL で意味が異なるためフォールバックに使わない）、ヘディング `msg.hdg/100`（`65535` は不明値として除外）、アーム判定 `bool(msg.base_mode & MAV_MODE_FLAG_SAFETY_ARMED)`
 - **HEARTBEAT は発生源を選別する（チラつき防止）**: SITL では GCS 等の `HEARTBEAT` も届くため、`msg.type==MAV_TYPE_GCS` や `msg.autopilot==MAV_AUTOPILOT_INVALID` を除外し、本物のオートパイロットのみでアーム/モードを更新。採用した発生源（`get_srcSystem()`/`get_srcComponent()`）に `target_system`/`target_component` を合わせ、コマンド送信先もそこへ向ける
