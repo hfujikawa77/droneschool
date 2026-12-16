@@ -47,8 +47,20 @@ Read-only (`/sys` and `/proc` only, Python standard library only). It answers Bl
 
 - [x] RDK X5 上の BlueOS にインストールし動作確認（ローカルビルド、`install.sh`）/ installed and working on BlueOS on the RDK X5 (local build)
 - [x] Docker Hub に push（2026-12-16）/ pushed to Docker Hub: [`yaungwarwar/blueos-rdkx5:1.0.2`](https://hub.docker.com/r/yaungwarwar/blueos-rdkx5)（`linux/arm64`、`push.sh`）
-- [ ] **TODO:** BlueOS の Extensions 画面から Docker Hub のイメージをインストール（手動インストール）/ install from Docker Hub through the BlueOS Extensions page
-- [ ] **TODO:** スクリーンショット（`docs/`）/ screenshots: Docker Hub page, BlueOS Extensions page, the extension running
+- [x] BlueOS の Extensions 画面から Docker Hub のイメージを手動インストールし動作確認（2026-12-16）/ installed from Docker Hub through the BlueOS Extensions page (manual install) and checked that it runs
+- [x] スクリーンショット / screenshots (`docs/`)
+
+**1. Docker Hub** — `yaungwarwar/blueos-rdkx5:1.0.2`
+
+![Docker Hub](docs/01-dockerhub.png)
+
+**2. BlueOS Extensions → Installed** — `yaungwarwar/blueos-rdkx5` 1.0.2
+
+![BlueOS Extensions installed](docs/02-blueos-extension-installed.png)
+
+**3. Extension 動作中 / running** — BPU 負荷（stereonet_model）、温度、CPU、ローバーのサービス / BPU load (stereonet_model), temperatures, CPU, rover services
+
+![RDK X5 extension running](docs/03-extension-running.png)
 
 BlueOS の Extensions → Installed → **+**（手動インストール）に入力する値 / Values for the BlueOS manual install:
 
