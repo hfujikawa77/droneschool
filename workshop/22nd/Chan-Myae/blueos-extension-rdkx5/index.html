@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDK X5</title>
+<style>
+  :root {
+    --bg: #0b1e2d; --card: #12293b; --card2: #173248; --line: #23425a; --text: #e6eef5; --muted: #8fa6b8;
+    --ok: #3ccf8e; --warn: #f2b134; --bad: #ef5b5b; --bpu: #5ab0ff; --cpu: #c58cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 Roboto, "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 14px; padding: 16px 20px 6px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 500; }
+  header .sub { color: var(--muted); }
+  #live { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); display: inline-block; margin-right: 6px; }
+  #live.on { background: var(--ok); }
+  main { padding: 8px 20px 24px; display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .card h2 { margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+  @media (max-width: 1100px) { .s3 { grid-column: span 6; } .s4, .s6, .s8 { grid-column: span 12; } }
+  @media (max-width: 600px) { .s3 { grid-column: span 12; } }
+  .big { font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 15px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .bar { height: 8px; background: var(--card2); border-radius: 4px; overflow: hidden; margin-top: 8px; position: relative; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .4s; }
+  .bar > b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--bad); opacity: .8; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 400; font-size: 12px; }
+  td.r, th.r { text-align: right; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; }
+  .core .lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  svg { width: 100%; height: 150px; display: block; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+  #err { color: var(--bad); padding: 0 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RDK X5</h1>
+  <span class="sub" id="model">–</span>
+  <span class="sub"><span id="live"></span><span id="uptime">connecting…</span></span>
+</header>
+<div id="err"></div>
+<main>
+  <section class="card s3"><h2>BPU load</h2>
+    <div class="big" id="bpu-load">–<small>%</small></div>
+    <div class="bar"><i id="bpu-load-bar"></i></div>
+    <div class="note" id="bpu-users-note">–</div>
+  </section>
+  <section class="card s3"><h2>BPU temperature</h2>
+    <div class="big" id="bpu-temp">–<small>°C</small></div>
+    <div class="bar"><i id="bpu-temp-bar"></i><b id="bpu-temp-trip"></b></div>
+    <div class="note" id="bpu-temp-note">–</div>
+  </section>
+  <section class="card s3"><h2>BPU clock</h2>
+    <div class="big" id="bpu-freq">–<small>MHz</small></div>
+    <div class="bar"><i id="bpu-freq-bar"></i></div>
+    <div class="note" id="bpu-freq-note">–</div>
+  </section>
+  <section class="card s3"><h2>CPU</h2>
+    <div class="big" id="cpu-load">–<small>%</small></div>
+    <div class="bar"><i id="cpu-load-bar"></i></div>
+    <div class="note" id="cpu-note">–</div>
+  </section>
+
+  <section class="card s6"><h2>Load, last 5 min</h2>
+    <svg id="chart-load" viewBox="0 0 600 150" preserveAspectRatio="none"></svg>
+    <div class="legend"><span style="--c: var(--bpu)">BPU %</span><span style="--c: var(--cpu)">CPU %</span></div>
+  </section>
+  <section class="card s6"><h2>Temperature, last 5 min</h2>
+    <svg id="chart-temp" viewBox="0 0 600 150" preserveAspectRatio="none"></svg>
+    <div class="legend"><span style="--c: var(--bpu)">BPU °C</span><span style="--c: var(--cpu)">CPU °C</span><span id="temp-range"></span></div>
+  </section>
+
+  <section class="card s4"><h2>BPU users</h2>
+    <table><thead><tr><th>Process</th><th class="r">PID</th><th class="r">Share</th></tr></thead><tbody id="bpu-users"></tbody></table>
+  </section>
+  <section class="card s4"><h2>Temperatures</h2>
+    <table><thead><tr><th>Sensor</th><th class="r">Now</th><th class="r">Throttles at</th></tr></thead><tbody id="temps"></tbody></table>
+  </section>
+  <section class="card s4"><h2>Clocks and memory</h2>
+    <div class="kv" id="clocks"></div>
+  </section>
+
+  <section class="card s8"><h2>CPU cores</h2>
+    <div class="cores" id="cores"></div>
+  </section>
+  <section class="card s4"><h2>Rover services</h2>
+    <table><thead><tr><th>Service</th><th class="r">CPU</th><th class="r">Memory</th></tr></thead><tbody id="services"></tbody></table>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? "–" : Number(v).toFixed(d));
+const level = (v, warn, bad) => (v === null || v === undefined ? "var(--muted)" : v >= bad ? "var(--bad)" : v >= warn ? "var(--warn)" : "var(--ok)");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function setBar(id, pct, color) {
+  const el = $(id);
+  el.style.width = `${Math.max(0, Math.min(100, pct || 0))}%`;
+  el.style.background = color;
+}
+
+function setBig(id, value, unit, digits = 0) {
+  $(id).innerHTML = `${fmt(value, digits)}<small>${unit}</small>`;
+}
+
+function throttleTemp(trips, zone) {
+  const pts = (trips && trips[zone]) || [];
+  const passive = pts.filter((p) => p.type === "passive").map((p) => p.temp);
+  const critical = pts.filter((p) => p.type === "critical").map((p) => p.temp);
+  return { passive: passive.length ? Math.min(...passive) : null, critical: critical.length ? Math.min(...critical) : null };
+}
+
+function uptime(s) {
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  return `up ${d ? d + " d " : ""}${h} h ${m} min`;
+}
+
+function render(st) {
+  $("model").textContent = st.model || "";
+  $("uptime").textContent = uptime(st.uptime_s || 0);
+  const t = st.temperatures || {}, b = st.bpu || {}, c = st.cpu || {};
+  const cpuTrip = throttleTemp(st.trips, "cpu");
+  const tripTemp = cpuTrip.passive || 95;
+
+  setBig("bpu-load", b.load, "%");
+  setBar("bpu-load-bar", b.load, level(b.load, 70, 90));
+  const users = b.users || [];
+  $("bpu-users-note").textContent = users.length ? `used by ${users.map((u) => u.name).join(", ")}` : "idle, no users";
+
+  setBig("bpu-temp", t.bpu, "°C", 1);
+  setBar("bpu-temp-bar", (t.bpu / 110) * 100, level(t.bpu, 80, tripTemp));
+  $("bpu-temp-trip").style.left = `${(tripTemp / 110) * 100}%`;
+  $("bpu-temp-note").textContent = `throttling starts at ${fmt(tripTemp)} °C`;
+
+  setBig("bpu-freq", b.freq_mhz, "MHz");
+  setBar("bpu-freq-bar", b.max_mhz ? (b.freq_mhz / b.max_mhz) * 100 : 0, "var(--bpu)");
+  $("bpu-freq-note").textContent = `${b.governor || "?"} governor · steps ${(b.available_mhz || []).join(" / ")} MHz${b.powered ? "" : " · powered off"}`;
+
+  setBig("cpu-load", c.load, "%");
+  setBar("cpu-load-bar", c.load, level(c.load, 70, 90));
+  $("cpu-note").textContent = `${fmt(t.cpu, 1)} °C · load avg ${(c.loadavg || []).map((x) => x.toFixed(2)).join(" ")}`;
+
+  $("bpu-users").innerHTML = users.length
+    ? users.map((u) => `<tr><td title="${esc(u.exe)}">${esc(u.name)}</td><td class="r">${u.pid}</td><td class="r">${fmt(u.ratio)} %</td></tr>`).join("")
+    : `<tr><td colspan="3" class="note">No process is using the BPU</td></tr>`;
+
+  const ddrTrip = throttleTemp(st.trips, "ddr");
+  const rows = [
+    ["CPU", t.cpu, cpuTrip.passive, cpuTrip.critical],
+    ["BPU", t.bpu, cpuTrip.passive, cpuTrip.critical],
+    ["DDR", t.ddr, ddrTrip.passive, ddrTrip.critical],
+  ];
+  $("temps").innerHTML = rows.map(([n, v, p, cr]) =>
+    `<tr><td><span class="dot" style="background:${level(v, 80, p || 95)}"></span>${n}</td><td class="r">${fmt(v, 1)} °C</td>` +
+    `<td class="r">${fmt(p)} °C${cr ? ` <span class="note">(crit ${fmt(cr)})</span>` : ""}</td></tr>`).join("");
+
+  const m = st.memory || {};
+  $("clocks").innerHTML = [
+    ["CPU", `${fmt(c.cores && c.cores[0] && c.cores[0].freq_mhz)} / ${fmt(c.max_mhz)} MHz (${esc(c.governor)})`],
+    ["BPU", `${fmt(b.freq_mhz)} / ${fmt(b.max_mhz)} MHz`],
+    ["GPU", `${fmt(st.gpu_mhz)} MHz`],
+    ["DDR", `${fmt(st.ddr_mhz)} MHz`],
+    ["Memory", `${fmt(m.used_mb)} / ${fmt(m.total_mb)} MB (${fmt(m.used_pct)} %)`],
+  ].map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("");
+
+  $("cores").innerHTML = (c.cores || []).map((k) =>
+    `<div class="core"><div class="lbl"><span>${esc(k.name)}</span><span>${fmt(k.load)} % · ${fmt(k.freq_mhz)} MHz</span></div>` +
+    `<div class="bar"><i style="width:${Math.min(100, k.load || 0)}%;background:${level(k.load, 70, 90)}"></i></div></div>`).join("");
+
+  $("services").innerHTML = (st.services || []).map((s) =>
+    `<tr><td><span class="dot" style="background:${s.running ? "var(--ok)" : "var(--muted)"}"></span>${esc(s.name)}` +
+    `${s.running ? "" : ' <span class="note">stopped</span>'}</td>` +
+    `<td class="r">${s.running ? fmt(s.cpu_cores, 2) + " core" : ""}</td><td class="r">${s.running ? fmt(s.memory_mb) + " MB" : ""}</td></tr>`).join("");
+}
+
+function chart(id, hist, keys, lo, hi) {
+  const svg = $(id), W = 600, H = 150;
+  if (!hist.length) { svg.innerHTML = ""; return; }
+  const t1 = hist[hist.length - 1].t, t0 = t1 - 300;
+  const x = (t) => ((t - t0) / 300) * W;
+  const y = (v) => H - ((v - lo) / (hi - lo)) * (H - 8) - 4;
+  let out = "";
+  for (let g = 0; g <= 4; g++) {
+    const gy = 4 + (g * (H - 8)) / 4;
+    out += `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#23425a" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  }
+  for (const [key, color] of keys) {
+    const pts = hist.filter((p) => p[key] !== null && p[key] !== undefined).map((p) => `${x(p.t).toFixed(1)},${y(p[key]).toFixed(1)}`);
+    if (pts.length) out += `<polyline fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.join(" ")}"/>`;
+  }
+  svg.innerHTML = out;
+}
+
+let history = [];
+async function tick() {
+  try {
+    const r = await fetch("api/status", { cache: "no-store" });
+    const st = await r.json();
+    if (st.error) throw new Error(st.error);
+    render(st);
+    history.push({ t: st.time, bpu_load: st.bpu.load, cpu_load: st.cpu.load, bpu_temp: st.temperatures.bpu, cpu_temp: st.temperatures.cpu });
+    history = history.filter((p) => p.t > st.time - 300);
+    chart("chart-load", history, [["bpu_load", "var(--bpu)"], ["cpu_load", "var(--cpu)"]], 0, 100);
+    const temps = history.flatMap((p) => [p.bpu_temp, p.cpu_temp]).filter((v) => v !== null && v !== undefined);
+    const lo = temps.length ? Math.floor(Math.min(...temps) / 5) * 5 - 5 : 0;
+    const hi = temps.length ? Math.ceil(Math.max(...temps) / 5) * 5 + 5 : 100;
+    chart("chart-temp", history, [["bpu_temp", "var(--bpu)"], ["cpu_temp", "var(--cpu)"]], lo, hi);
+    $("temp-range").textContent = `scale ${lo}–${hi} °C`;
+    $("live").className = "on";
+    $("err").textContent = "";
+  } catch (e) {
+    $("live").className = "";
+    $("err").textContent = `Cannot read RDK status: ${e.message}`;
+  }
+}
+
+fetch("api/history", { cache: "no-store" }).then((r) => r.json()).then((h) => { history = h; }).catch(() => {}).finally(() => {
+  tick();
+  setInterval(tick, 1000);
+});
+</script>
+</body>
+</html>

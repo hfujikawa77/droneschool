@@ -1,0 +1,4 @@
+runs/*
+!runs/compare.png
+__pycache__/
+!runs/rdk_avoid.png
