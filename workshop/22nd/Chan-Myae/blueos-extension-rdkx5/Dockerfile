@@ -1,4 +1,4 @@
-# RDK X5 status extension for BlueOS. Built locally on the RDK (no registry): see install.sh
+# RDK X5 status extension for BlueOS. Docker Hub: yaungwarwar/blueos-rdkx5 (linux/arm64), see push.sh; local build on the RDK: install.sh
 FROM python:3.11-slim-bookworm
 COPY app.py index.html /app/
 ENV PORT=9135 PYTHONDONTWRITEBYTECODE=1

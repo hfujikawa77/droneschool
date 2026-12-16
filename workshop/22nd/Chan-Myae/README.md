@@ -40,11 +40,22 @@ Read-only (`/sys` and `/proc` only, Python standard library only). It answers Bl
 | `Dockerfile` | イメージと BlueOS LABEL（`permissions`: host network、`/sys` 読み取り専用）/ image and BlueOS labels |
 | `app.py` | HTTP サーバー（`/register_service`, `/api/status`, `/api/history`）/ HTTP server |
 | `index.html` | 画面 / the page |
+| `push.sh` | arm64 イメージをビルドして Docker Hub に push / build the arm64 image and push it to Docker Hub |
 | `install.sh` | RDK 上でローカルビルドしてインストール（開発用）/ local build and install on the RDK (development) |
 
 ### Docker Hub → BlueOS インストール記録 / Install record
 
 - [x] RDK X5 上の BlueOS にインストールし動作確認（ローカルビルド、`install.sh`）/ installed and working on BlueOS on the RDK X5 (local build)
-- [ ] **TODO:** Docker Hub に push: `yaungwarwar/blueos-rdkx5:1.0.2`（`linux/arm64`）/ push to Docker Hub
+- [x] Docker Hub に push（2026-12-16）/ pushed to Docker Hub: [`yaungwarwar/blueos-rdkx5:1.0.2`](https://hub.docker.com/r/yaungwarwar/blueos-rdkx5)（`linux/arm64`、`push.sh`）
 - [ ] **TODO:** BlueOS の Extensions 画面から Docker Hub のイメージをインストール（手動インストール）/ install from Docker Hub through the BlueOS Extensions page
 - [ ] **TODO:** スクリーンショット（`docs/`）/ screenshots: Docker Hub page, BlueOS Extensions page, the extension running
+
+BlueOS の Extensions → Installed → **+**（手動インストール）に入力する値 / Values for the BlueOS manual install:
+
+| 項目 / Field | 値 / Value |
+|---|---|
+| Extension Identifier | `roverremote.rdkx5` |
+| Extension Name | `RDK X5` |
+| Docker image | `yaungwarwar/blueos-rdkx5` |
+| Docker tag | `1.0.2` |
+| Original settings | Dockerfile の `permissions` LABEL / the `permissions` label in the Dockerfile |
