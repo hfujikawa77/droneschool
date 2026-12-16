@@ -58,11 +58,15 @@ master.mav.command_long_send(
 # GLOBAL_POSITION_INT メッセージを要求
 # master.mav.global_position_int_send(0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-# 目標高度への到達を確認
-while True:
+# 目標高度への到達を確認（60 秒で届かなければ、あきらめて終了する）
+end = time.time() + 60
+while time.time() < end:
     # GLOBAL_POSITION_INT から相対高度を取得
     recieved_msg = master.recv_match(
-        type='GLOBAL_POSITION_INT', blocking=True)
+        type='GLOBAL_POSITION_INT', blocking=True, timeout=5)
+    if recieved_msg is None:
+        print("位置（GLOBAL_POSITION_INT）が届きません")
+        sys.exit(1)
     current_altitude = recieved_msg.relative_alt / 1000
 
     print("高度: {}".format(current_altitude))
@@ -72,6 +76,9 @@ while True:
         break
 
     time.sleep(0.1)
+else:
+    print("60 秒以内に、目標高度に到達しませんでした")
+    sys.exit(1)
 
 # 切断
 master.close()
