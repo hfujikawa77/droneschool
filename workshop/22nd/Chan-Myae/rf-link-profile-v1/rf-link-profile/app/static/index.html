@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF Link Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>RF Link Profile</h1>
+  <dl id="flight"></dl>
+  <button id="rec">Record flight</button>
+</header>
+<p id="notice" role="status" hidden></p>
+<nav id="tabs" role="tablist" aria-label="Views">
+  <button role="tab" data-tab="setup">Setup</button>
+  <button role="tab" data-tab="path">Path</button>
+  <button role="tab" data-tab="live">Live</button>
+  <button role="tab" data-tab="map">Map</button>
+</nav>
+
+<main>
+<section id="setup">
+  <p class="hint">Enter the real values of your radios and antennas here. Then place the GCS, the drone and, if you have one, the relay on the Path page.</p>
+  <form id="form"></form>
+</section>
+
+<section id="path">
+  <div class="split">
+    <div class="pickbox"><h2>Where the stations are</h2><div class="links" data-pick role="group" aria-label="Link"></div></div>
+    <div class="mapslot">
+      <div id="mapbox">
+        <canvas id="cover" width="1080" height="1080" aria-label="Map"></canvas>
+        <div id="zoom" role="group" aria-label="Map zoom"><button id="zoomin" aria-label="Zoom in">+</button><button id="zoomout" aria-label="Zoom out">−</button><button id="zoomreset">Show all</button></div>
+        <p id="credit" class="hint"></p>
+      </div>
+    </div>
+    <div class="side">
+      <h3>Place on the map</h3>
+      <div class="stack" role="group" aria-label="Place on the map"><button data-tool="gcs"><i class="dot gcs"></i>Place GCS</button><button data-tool="relay"><i class="dot relay"></i>Place relay</button><button data-tool="drone"><i class="dot drone"></i>Place drone</button></div>
+      <p class="hint">Press a button and click the map, or drag a pin. Drag the dot at the end of an antenna beam to turn it.</p>
+      <div class="toolslot">
+        <div id="maptools" class="stack">
+          <label>Radius <select id="radius"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="5000">5 km</option><option value="10000">10 km</option><option value="25000">25 km</option><option value="50000">50 km</option></select></label>
+          <label>Background map <select id="base"></select></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll"><table id="points"></table></div>
+  <h2>Terrain and link</h2>
+  <p id="verdict" class="hint" role="status"></p>
+  <div id="hops"></div>
+</section>
+
+<section id="live">
+  <h2>Signal on one scale</h2>
+  <p class="hint">Solid bar: how far the signal is above the weakest level the receiver can use. The open ring is what the free space formula predicts at this distance.</p>
+  <div id="ruler" class="plot"></div>
+  <div class="scroll"><table id="numbers"></table></div>
+
+  <div class="head"><h2>Signal over time</h2>
+    <div class="seg" id="span" role="group" aria-label="Time span"><button data-v="60">1 min</button><button data-v="300">5 min</button><button data-v="900">15 min</button></div></div>
+  <div class="key" data-key></div>
+  <div id="history" class="plot"></div>
+
+  <div class="head"><h2>Signal against distance</h2><div class="seg" data-pick role="group" aria-label="Link"></div></div>
+  <div class="row"><label>Readings from <select id="flown"><option value="">Live, last 15 minutes</option></select></label></div>
+  <div id="scatter" class="plot"></div>
+  <p id="fit" class="hint"></p>
+
+  <h2>RC channels</h2>
+  <div id="sticks"></div>
+
+  <h2>Wi-Fi on this drone</h2>
+  <div class="scroll"><table id="stations"></table></div>
+  <h2>Other networks on the air</h2>
+  <p class="hint">Networks on the same channel share airtime and raise interference. Scanning can pause this drone's Wi-Fi for a few seconds, so scan on the ground.</p>
+  <button id="scan">Scan networks</button>
+  <p id="scanmsg" class="hint" role="status"></p>
+  <div id="channels" class="plot"></div>
+  <div class="scroll"><table id="nets"></table></div>
+
+  <h2>Recorded flights</h2>
+  <ul id="logs"></ul>
+</section>
+
+<section id="map">
+  <div class="split">
+    <div class="pickbox"><h2>Where the link should work</h2><div class="links" data-pick role="group" aria-label="Link"></div></div>
+    <div class="mapslot"></div>
+    <div class="side">
+      <h3>Colours</h3>
+      <div id="covkey"></div>
+      <dl id="covfacts"></dl>
+      <div class="stack">
+        <label>Flying height above ground, m <input id="agl" type="number" min="1" max="5000"></label>
+        <label>Colour strength <input id="veil" type="range" min="0" max="100" value="45"></label>
+      </div>
+      <div class="toolslot"></div>
+      <p id="covtext" class="hint"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="tip" hidden></div>
+<script src="rf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
