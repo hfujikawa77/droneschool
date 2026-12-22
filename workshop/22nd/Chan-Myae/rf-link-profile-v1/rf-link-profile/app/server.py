@@ -24,7 +24,7 @@ DATA = Path(os.environ.get("DATA_DIR", "/data"))
 PORT = int(os.environ.get("PORT", "9877"))
 PERIOD = 0.5
 TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
-AGENT = "RF-Link-Profile/1.4 (BlueOS extension)"     # map services refuse programs that do not say what they are
+AGENT = "RF-Link-Profile/1.7 (BlueOS extension)"     # map services refuse programs that do not say what they are
 ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"
 MAPS = {
     "esri_sat": ESRI.format("World_Imagery"),
@@ -33,6 +33,7 @@ MAPS = {
     "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     "gsi": "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
 }
+NOT_SAVED = ("esri_sat", "esri_topo")      # Esri allows offline use only with its own software
 MAP_AGE, MAP_BYTES = 30 * 86400, 200_000_000          # saved map pictures: refresh after, keep at most
 
 # aim: "all" = all-round antenna, "track" = turns with the drone, "fixed" = points at azimuth (degrees from north)
@@ -166,6 +167,9 @@ class App:
         (DATA / "logs").mkdir(parents=True, exist_ok=True)
         (DATA / "tiles").mkdir(parents=True, exist_ok=True)
         (DATA / "maps").mkdir(parents=True, exist_ok=True)
+        for layer in NOT_SAVED:              # saved by versions before 1.7.1
+            for f in (DATA / "maps").glob(layer + "_*"):
+                f.unlink(missing_ok=True)
         self.map_lock = threading.Lock()
         self.map_writes = 0
         self.cfg = DEFAULTS
@@ -420,6 +424,8 @@ class App:
             if f.exists():           # no internet at the field: an old picture is better than none
                 return f.read_bytes()
             raise
+        if layer in NOT_SAVED:
+            return body
         tmp = f.with_name(f"{f.name}.{threading.get_ident()}.tmp")
         tmp.write_bytes(body)
         tmp.replace(f)
@@ -468,7 +474,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/register_service":
                 return self.reply({"name": "RF Link Profile", "icon": "mdi-radio-tower", "company": "School project",
                                    "description": "Live telemetry, RC and Wi-Fi signal, VTx prediction, link budget and range",
-                                   "version": "1.7.0", "webpage": "", "works_in_relative_paths": True, "api": "/api/state"})
+                                   "version": "1.7.1", "webpage": "", "works_in_relative_paths": True, "api": "/api/state"})
             if path == "/api/state":
                 with APP.lock:
                     rec = APP.rec and {"name": APP.rec["name"], "rows": APP.rec["rows"], "t0": APP.rec["t0"]}
@@ -489,7 +495,7 @@ class Handler(BaseHTTPRequestHandler):
             if m := re.fullmatch(r"/api/map/([a-z_]{1,12})/(\d{1,2})/(\d{1,6})/(\d{1,6})", path):
                 body = APP.map_tile(m[1], *map(int, m.groups()[1:]))
                 return self.reply(body, mime=picture_type(body),
-                                  Cache_Control="max-age=604800")
+                                  Cache_Control="max-age=3600" if m[1] in NOT_SAVED else "max-age=604800")
             f = STATIC / {"/": "index.html"}.get(path, path.lstrip("/"))
             if f.parent == STATIC and f.suffix in MIME and f.is_file():
                 return self.reply(f.read_bytes(), mime=MIME[f.suffix], Cache_Control="no-cache")

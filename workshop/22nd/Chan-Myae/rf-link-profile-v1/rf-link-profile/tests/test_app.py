@@ -106,9 +106,18 @@ class Maps(unittest.TestCase):
         self.app.map_tile("esri_sat", 15, 25393, 14614)
         self.assertTrue(self.asked[0].endswith("World_Imagery/MapServer/tile/15/14614/25393"), "Esri wants row before column")
         self.app.map_tile("esri_sat", 15, 25393, 14614)
-        self.assertEqual(len(self.asked), 1, "second time comes from the Pi")
-        self.app.map_tile("opentopo", 15, 25393, 14614)
-        self.assertTrue(self.asked[1].endswith("/15/25393/14614.png"))
+        self.assertEqual(len(self.asked), 2, "Esri pictures are not saved")
+        self.assertEqual(list((server.DATA / "maps").iterdir()), [])
+        for _ in range(2):
+            self.app.map_tile("opentopo", 15, 25393, 14614)
+        self.assertTrue(self.asked[2].endswith("/15/25393/14614.png"))
+        self.assertEqual(len(self.asked), 3, "second time comes from the Pi")
+
+    def test_esri_pictures_saved_by_older_versions_are_removed(self):
+        for name in ("esri_sat_3_1_2", "osm_3_1_2"):
+            (server.DATA / "maps" / name).write_bytes(self.PNG)
+        server.App()
+        self.assertEqual([p.name for p in (server.DATA / "maps").iterdir()], ["osm_3_1_2"])
 
     def test_old_picture_without_internet(self):
         self.app.map_tile("osm", 3, 1, 2)

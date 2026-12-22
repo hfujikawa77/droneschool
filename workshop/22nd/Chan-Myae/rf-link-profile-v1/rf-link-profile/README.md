@@ -3,6 +3,9 @@
 A BlueOS extension that shows the drone's radio links live (telemetry, RC, Wi-Fi), compares them with
 theory, and estimates range. It also predicts the video link (VTx). It only listens: it never sends a command or a setting to the flight controller.
 
+**School project. Range and coverage are predictions.** Live signals were checked on a real rover (Raspberry Pi 5, CUAV V5,
+ArduRover 4.5.2, ELRS and a telemetry radio), but measurements at different distances have not been done yet.
+
 ## Try it on a laptop, no drone needed
 
     DATA_DIR=./data python3 app/server.py
@@ -26,7 +29,7 @@ Host network mode is required: without it the extension cannot see the Pi's Wi-F
 
 **Page not opening from `blueos.local`?** On a normal network that name can lead to the Pi's direct cable address,
 192.168.2.2, which other computers cannot reach. Use the Pi's network address instead, for example
-`http://192.168.1.47/extension/rflinkprofile`.
+`http://<Pi address>/extension/rflinkprofile`.
 
 ## Set up the flight controller
 
@@ -107,10 +110,12 @@ one (less than the safety reserve) and red for no link. Zoom with + and −, the
 
 | Background map | Needs |
 |---|---|
-| Satellite (Esri), Topographic (Esri), OpenTopoMap, OpenStreetMap | Internet the first time |
+| Satellite (Esri), Topographic (Esri) | Internet every time. Esri does not allow saving them for offline use |
+| OpenTopoMap, OpenStreetMap | Internet the first time |
 | Topographic, Japan only (GSI) | Internet the first time; Japanese labels |
 
-The Pi saves the pictures you have looked at (at most 200 MB). Before flying without internet, open the map once at each
+The Pi saves the pictures you have looked at (at most 200 MB), except Esri. Before flying without internet, choose
+OpenTopoMap, OpenStreetMap or GSI and open the map once at each
 radius and zoom you will use.
 
 ## What it calculates
@@ -138,6 +143,7 @@ radius and zoom you will use.
   Those distances are left out of the fit. RC therefore needs a flight to at least 3 times the distance where the
   line stops being flat; with the default radio values that is roughly 150 m or more, and further if the signal is noisy.
 - A receiver that reports only percent has no dBm value, so margin and range stay empty.
+- The predictions have not been compared with measurements at different distances yet.
 - Range estimates assume open space ahead. Trees, buildings, interference and antenna direction are not included.
   Never fly to the estimated range to test it.
 - Terrain comes from AWS Terrain Tiles. Open Path and Map once for the site with internet and they are saved.

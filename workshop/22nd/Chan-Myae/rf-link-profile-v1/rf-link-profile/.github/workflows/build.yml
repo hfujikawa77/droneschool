@@ -9,7 +9,7 @@ jobs:
       - run: node tests/test_rf.js && python3 -m unittest discover tests
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - run: docker buildx build --platform linux/arm64 -t rf-link-profile:1.7.0 --output type=docker,dest=rf-link-profile-arm64.tar .
+      - run: docker buildx build --platform linux/arm64 -t rf-link-profile:1.7.1 --output type=docker,dest=rf-link-profile-arm64.tar .
       - uses: actions/upload-artifact@v4
         with:
           name: rf-link-profile-arm64

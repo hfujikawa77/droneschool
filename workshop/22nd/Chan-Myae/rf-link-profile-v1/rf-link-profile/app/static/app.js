@@ -317,7 +317,7 @@ function coverage(rad, agl) {
   const cv = Object.assign(document.createElement('canvas'), { width: N, height: N }); cv.getContext('2d').putImageData(img, 0, 0);
   return cv;
 }
-// Background maps. The Pi fetches the pictures and saves them, so a place seen once works offline.
+// Background maps. The Pi fetches the pictures and saves them, so a place seen once works offline (not Esri).
 // Name, credit line, closest zoom level the service has.
 const BASES = {
   none: ['Ground shape only', ''],
