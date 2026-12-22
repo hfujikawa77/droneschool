@@ -1,0 +1,7 @@
+{
+  "_comment": "仮想障害物。座標は EKF 原点（ホーム）からの北 n・東 e [m]。Rover は北へ 40 m 走る。",
+  "obstacles": [
+    {"name": "pole",   "type": "circle", "n": 14.0, "e": 0.3,  "r": 0.4},
+    {"name": "pallet", "type": "box",    "n": 27.0, "e": -0.4, "len_n": 1.2, "len_e": 1.6}
+  ]
+}

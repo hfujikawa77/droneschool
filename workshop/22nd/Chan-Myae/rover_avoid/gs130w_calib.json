@@ -1,0 +1,14 @@
+{
+  "_comment": "GS130W on RDK X5, calibrated 2026-11-30 with 8 tape points (30-100 cm, error within 1.5 cm) and 3 box bottom edges. Lens 6.9 cm above floor, level. min_obstacle_h 0.05: at 0.03 the glossy floor at the image edge read 3-4 cm high and showed as an obstacle at 315 deg.",
+  "fov": 66,
+  "cam_height": 0.069,
+  "depth_scale": 2.857,
+  "inv_offset": -0.073,
+  "fx": 484,
+  "fy": 484,
+  "cx": 320,
+  "cy": 117,
+  "min_range": 0.3,
+  "max_range": 3.0,
+  "min_obstacle_h": 0.05
+}

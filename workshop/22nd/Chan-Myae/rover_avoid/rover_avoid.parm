@@ -1,0 +1,20 @@
+# コース2: ステレオカメラ障害物回避（起動時に読む。PRX1_TYPE は再起動が必要なため defaults で渡す）
+# MAVLink (OBSTACLE_DISTANCE) ← stereo_obstacle_bridge.py
+PRX1_TYPE 2
+# BendyRuler 経路回避（AUTO / GUIDED / RTL で有効）
+OA_TYPE 1
+# 先読み距離 m（ステレオの有効距離 8 m より短く）
+OA_BR_LOOKAHEAD 5
+# 障害物から取りたい余裕 m
+OA_MARGIN_MAX 1.5
+# 見えなくなった障害物を覚えておく秒数（視野 90° なので横は覚えておく）
+OA_DB_EXPIRE 5
+# 障害物 DB を GCS に送る（Mission Planner で表示可）
+OA_DB_OUTPUT 1
+# 単純回避: 近接センサーで止まる（最後の安全装置）
+AVOID_ENABLE 2
+# 単純回避で止まる距離 m
+AVOID_MARGIN 0.6
+# ステレオの視野・距離に合わせて低速
+WP_SPEED 2
+WP_RADIUS 1

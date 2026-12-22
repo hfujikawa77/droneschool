@@ -1,0 +1,2813 @@
+{
+ "_comment": "400 posts from ArduPilot SITL built-in post grid (libraries/SITL/SITL.cpp), the field in the cc02 guide (zorosdrone/cc02-ardurover-build-log, SITL_BendyRuler.png). Diagonal: goal 38 m N, 43.5 m W (~49 deg west of north); the straight line hits Post +23N-28E and Post +33N-38E. Coordinates are north n / east e [m] from the start point 51.8752066,14.648784 (EKF origin).",
+ "start": [
+  51.8752066,
+  14.648784
+ ],
+ "goal": [
+  38.0,
+  -43.5
+ ],
+ "obstacles": [
+  {
+   "name": "Post -97N-98E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-88E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-78E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-68E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-58E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-48E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-38E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-28E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-18E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N-8E",
+   "type": "circle",
+   "n": -97.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+2E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+12E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+22E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+32E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+42E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+52E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+62E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+72E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+82E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -97N+92E",
+   "type": "circle",
+   "n": -97.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-98E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-88E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-78E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-68E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-58E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-48E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-38E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-28E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-18E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N-8E",
+   "type": "circle",
+   "n": -87.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+2E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+12E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+22E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+32E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+42E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+52E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+62E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+72E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+82E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -87N+92E",
+   "type": "circle",
+   "n": -87.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-98E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-88E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-78E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-68E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-58E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-48E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-38E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-28E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-18E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N-8E",
+   "type": "circle",
+   "n": -77.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+2E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+12E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+22E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+32E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+42E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+52E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+62E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+72E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+82E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -77N+92E",
+   "type": "circle",
+   "n": -77.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-98E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-88E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-78E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-68E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-58E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-48E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-38E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-28E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-18E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N-8E",
+   "type": "circle",
+   "n": -67.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+2E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+12E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+22E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+32E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+42E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+52E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+62E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+72E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+82E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -67N+92E",
+   "type": "circle",
+   "n": -67.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-98E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-88E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-78E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-68E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-58E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-48E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-38E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-28E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-18E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N-8E",
+   "type": "circle",
+   "n": -57.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+2E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+12E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+22E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+32E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+42E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+52E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+62E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+72E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+82E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -57N+92E",
+   "type": "circle",
+   "n": -57.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-98E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-88E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-78E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-68E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-58E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-48E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-38E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-28E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-18E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N-8E",
+   "type": "circle",
+   "n": -47.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+2E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+12E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+22E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+32E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+42E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+52E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+62E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+72E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+82E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -47N+92E",
+   "type": "circle",
+   "n": -47.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-98E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-88E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-78E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-68E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-58E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-48E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-38E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-28E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-18E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N-8E",
+   "type": "circle",
+   "n": -37.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+2E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+12E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+22E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+32E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+42E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+52E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+62E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+72E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+82E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -37N+92E",
+   "type": "circle",
+   "n": -37.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-98E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-88E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-78E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-68E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-58E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-48E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-38E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-28E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-18E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N-8E",
+   "type": "circle",
+   "n": -27.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+2E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+12E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+22E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+32E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+42E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+52E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+62E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+72E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+82E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -27N+92E",
+   "type": "circle",
+   "n": -27.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-98E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-88E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-78E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-68E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-58E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-48E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-38E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-28E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-18E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N-8E",
+   "type": "circle",
+   "n": -17.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+2E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+12E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+22E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+32E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+42E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+52E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+62E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+72E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+82E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -17N+92E",
+   "type": "circle",
+   "n": -17.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-98E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-88E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-78E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-68E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-58E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-48E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-38E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-28E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-18E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N-8E",
+   "type": "circle",
+   "n": -7.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+2E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+12E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+22E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+32E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+42E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+52E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+62E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+72E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+82E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post -7N+92E",
+   "type": "circle",
+   "n": -7.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-98E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-88E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-78E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-68E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-58E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-48E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-38E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-28E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-18E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N-8E",
+   "type": "circle",
+   "n": 3.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+2E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+12E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+22E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+32E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+42E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+52E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+62E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+72E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+82E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +3N+92E",
+   "type": "circle",
+   "n": 3.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-98E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-88E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-78E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-68E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-58E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-48E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-38E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-28E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-18E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N-8E",
+   "type": "circle",
+   "n": 13.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+2E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+12E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+22E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+32E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+42E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+52E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+62E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+72E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+82E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +13N+92E",
+   "type": "circle",
+   "n": 13.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-98E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-88E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-78E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-68E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-58E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-48E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-38E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-28E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-18E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N-8E",
+   "type": "circle",
+   "n": 23.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+2E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+12E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+22E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+32E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+42E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+52E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+62E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+72E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+82E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +23N+92E",
+   "type": "circle",
+   "n": 23.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-98E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-88E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-78E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-68E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-58E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-48E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-38E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-28E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-18E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N-8E",
+   "type": "circle",
+   "n": 33.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+2E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+12E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+22E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+32E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+42E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+52E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+62E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+72E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+82E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +33N+92E",
+   "type": "circle",
+   "n": 33.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-98E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-88E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-78E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-68E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-58E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-48E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-38E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-28E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-18E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N-8E",
+   "type": "circle",
+   "n": 43.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+2E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+12E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+22E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+32E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+42E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+52E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+62E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+72E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+82E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +43N+92E",
+   "type": "circle",
+   "n": 43.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-98E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-88E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-78E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-68E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-58E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-48E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-38E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-28E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-18E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N-8E",
+   "type": "circle",
+   "n": 53.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+2E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+12E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+22E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+32E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+42E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+52E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+62E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+72E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+82E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +53N+92E",
+   "type": "circle",
+   "n": 53.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-98E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-88E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-78E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-68E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-58E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-48E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-38E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-28E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-18E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N-8E",
+   "type": "circle",
+   "n": 63.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+2E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+12E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+22E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+32E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+42E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+52E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+62E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+72E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+82E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +63N+92E",
+   "type": "circle",
+   "n": 63.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-98E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-88E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-78E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-68E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-58E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-48E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-38E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-28E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-18E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N-8E",
+   "type": "circle",
+   "n": 73.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+2E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+12E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+22E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+32E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+42E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+52E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+62E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+72E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+82E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +73N+92E",
+   "type": "circle",
+   "n": 73.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-98E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-88E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-78E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-68E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-58E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-48E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-38E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-28E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-18E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N-8E",
+   "type": "circle",
+   "n": 83.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+2E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+12E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+22E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+32E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+42E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+52E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+62E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+72E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+82E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +83N+92E",
+   "type": "circle",
+   "n": 83.0,
+   "e": 91.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-98E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -98.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-88E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -88.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-78E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -78.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-68E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -68.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-58E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -58.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-48E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -48.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-38E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -38.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-28E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -28.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-18E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -18.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N-8E",
+   "type": "circle",
+   "n": 93.0,
+   "e": -8.07,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+2E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 1.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+12E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 11.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+22E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 21.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+32E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 31.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+42E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 41.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+52E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 51.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+62E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 61.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+72E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 71.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+82E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 81.93,
+   "r": 1.0
+  },
+  {
+   "name": "Post +93N+92E",
+   "type": "circle",
+   "n": 93.0,
+   "e": 91.93,
+   "r": 1.0
+  }
+ ]
+}
