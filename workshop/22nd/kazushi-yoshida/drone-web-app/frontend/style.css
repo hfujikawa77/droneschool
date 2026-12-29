@@ -1,0 +1,86 @@
+:root {
+  --bg: #eef1f0;
+  --panel: #fff;
+  --ink: #1d2b2a;
+  --muted: #5b6b69;
+  --line: #d5dcda;
+  --accent: #0b6e69;
+  --good: #1a7f37;
+  --alert: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+h1 { margin: 0; font-size: 20px; }
+h2 { margin: 0 0 10px; font-size: 15px; }
+.credit { color: var(--muted); font-size: 13px; }
+.badge { margin-left: auto; font-size: 13px; color: var(--alert); }
+.good, .badge.good { color: var(--good); }
+.alert { color: var(--alert); }
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) 1fr;
+  gap: 14px;
+  padding: 14px;
+}
+.side { display: grid; gap: 14px; align-content: start; }
+section { padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#map { min-height: 420px; border: 1px solid var(--line); border-radius: 8px; z-index: 0; }
+
+dl { margin: 0; display: grid; gap: 2px; }
+dl div { display: flex; justify-content: space-between; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+button, input, select {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+input, select { width: 100%; }
+button { cursor: pointer; border-color: var(--accent); color: var(--accent); font-weight: 600; white-space: nowrap; }
+button:hover { background: #e4f1f0; }
+button.primary { background: var(--accent); color: #fff; }
+button.primary:hover { background: #095a56; }
+button.text { border-color: transparent; font-weight: 400; }
+:focus-visible { outline: 3px solid #7cc4bf; outline-offset: 1px; }
+.wide { width: 100%; }
+
+form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; margin-top: 12px; }
+form.goto { grid-template-columns: 1fr 1fr; }
+label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+label input, label select { font-size: 15px; color: var(--ink); }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.row button { padding: 0 4px; }
+
+#log { list-style: none; margin: 0; padding: 0; height: 150px; overflow-y: auto; font-size: 13px; }
+#log li { padding: 3px 0; overflow-wrap: anywhere; }
+#log time { margin-right: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+  .badge { margin-left: 0; }
+  #map { min-height: 60vh; }
+}
