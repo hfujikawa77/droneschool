@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drone Web App</title>
+  <link rel="stylesheet" href="/static/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Drone Web App</h1>
+    <p>養成塾22期 Kenji Ikeda / v1.0.0</p>
+    <span id="server" class="badge">サーバー未接続</span>
+  </header>
+
+  <main>
+    <div class="side">
+      <section aria-label="機体の状態">
+        <div class="flags">
+          <span id="connected" class="badge">未接続</span>
+          <span id="armed" class="badge">DISARMED</span>
+          <span id="mode" class="badge">UNKNOWN</span>
+        </div>
+        <dl>
+          <div class="wide"><dt>高度</dt><dd><span id="altitude">0.00</span><small>m</small></dd></div>
+          <div class="wide"><dt>ヘディング</dt><dd><span id="heading">0</span><small>°</small></dd></div>
+          <div><dt>緯度</dt><dd id="latitude">0.000000</dd></div>
+          <div><dt>経度</dt><dd id="longitude">0.000000</dd></div>
+        </dl>
+      </section>
+
+      <section aria-label="操作">
+        <div class="row">
+          <button data-command="connect" class="primary">接続</button>
+          <button data-command="arm">アーム</button>
+          <button data-command="disarm">ディスアーム</button>
+          <button data-command="land" class="land">着陸</button>
+        </div>
+        <form id="mode-form" class="row">
+          <label>モード
+            <select name="mode">
+              <option>GUIDED</option><option>AUTO</option><option>RTL</option>
+              <option>LOITER</option><option>STABILIZE</option>
+            </select>
+          </label>
+          <button>設定</button>
+        </form>
+        <form id="takeoff-form" class="row" novalidate>
+          <label>離陸高度 (m)<input name="altitude" type="number" step="any" value="10"></label>
+          <button>離陸</button>
+        </form>
+        <form id="goto-form" class="row" novalidate>
+          <label>緯度<input name="latitude" type="number" step="any"></label>
+          <label>経度<input name="longitude" type="number" step="any"></label>
+          <label>高度 (m)<input name="altitude" type="number" step="any" value="10"></label>
+          <button>移動</button>
+        </form>
+        <p class="hint">地図をクリックすると、その場所が緯度・経度に入ります。</p>
+      </section>
+
+      <section class="messages" aria-label="メッセージ">
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+    </div>
+    <div id="map"></div>
+  </main>
+
+  <script src="/static/leaflet/leaflet.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
