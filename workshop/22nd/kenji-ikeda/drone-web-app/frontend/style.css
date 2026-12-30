@@ -1,0 +1,102 @@
+:root {
+  --ink: #16202a;
+  --muted: #566573;
+  --line: #ccd4db;
+  --paper: #ffffff;
+  --ground: #eef1f4;
+  --accent: #1d4ed8;
+  --good: #17693a;
+  --alert: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+h1 { margin: 0; font-size: 18px; }
+header p { margin: 0; }
+header .badge { margin-left: auto; }
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+}
+.side { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; background: var(--paper); }
+section { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.badge {
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: #dde3e8;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.badge[data-tone="good"] { background: var(--good); color: #fff; }
+.badge[data-tone="alert"] { background: var(--alert); color: #fff; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px 0 0; }
+dt { color: var(--muted); font-size: 13px; }
+dd { margin: 0; font-size: 17px; font-variant-numeric: tabular-nums; }
+.wide dd { font-size: 32px; font-weight: 600; line-height: 1.2; }
+small { margin-left: 4px; font-size: 15px; font-weight: 400; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-bottom: 12px; }
+label { flex: 1 1 90px; min-width: 0; color: var(--muted); font-size: 13px; }
+input, select {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid #8a97a3;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+/* 経度(小数6桁)が欄に収まるよう、緯度・経度を 1 段目に並べる */
+#goto-form label:nth-child(-n+2) { flex-basis: 130px; }
+input[type="number"] { appearance: textfield; }
+input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+button {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #8a97a3;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: var(--ground); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.land { background: var(--alert); border-color: var(--alert); color: #fff; }
+:focus-visible { outline: 3px solid #f59f00; outline-offset: 1px; }
+.hint { margin: 0; color: var(--muted); font-size: 13px; }
+.messages { flex: 1; min-height: 140px; overflow-y: auto; border-bottom: 0; }
+#log { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+#log li { padding: 3px 0; overflow-wrap: anywhere; }
+#log time { margin-right: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#map { min-height: 360px; }
+@media (max-width: 800px) {
+  body { height: auto; }
+  main { display: flex; flex-direction: column; }
+  .side { overflow: visible; }
+  .messages { max-height: 200px; }
+  #map { height: 60vh; }
+}
